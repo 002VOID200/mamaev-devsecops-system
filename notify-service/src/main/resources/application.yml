@@ -3,4 +3,4 @@ server:
 
 spring:
   application:
-    name: parking-notification
+    name: notify-service

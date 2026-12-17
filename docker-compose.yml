@@ -1,0 +1,104 @@
+services:
+  gateway:
+    image: nginx:alpine
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - motorists-service
+      - parking-sessions-service
+      - notify-service
+    networks:
+      - frontend
+      - backend
+    restart: unless-stopped
+
+  motorists-service:
+    build: ./motorists-service
+    environment:
+      - DB_PASSWORD=${DB_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - backend
+    restart: unless-stopped
+
+  parking-sessions-service:
+    build: ./parking-sessions-service
+    environment:
+      - DB_PASSWORD=${DB_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      motorists-service:
+        condition: service_started
+      notify-service:
+        condition: service_started
+    networks:
+      - backend
+    restart: unless-stopped
+
+  parking-sessions-service-2:
+    build: ./parking-sessions-service
+    environment:
+      - DB_PASSWORD=${DB_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      motorists-service:
+        condition: service_started
+      notify-service:
+        condition: service_started
+    networks:
+      - backend
+    restart: unless-stopped
+
+  notify-service:
+    build: ./notify-service
+    networks:
+      - backend
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=parking
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_DB=parking
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U parking -d parking"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - backend
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  db_data:
+
+networks:
+  frontend:
+    driver: bridge
+  backend:
+    driver: bridge
+    internal: true
