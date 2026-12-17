@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [develop]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build motorists-service
+        run: docker build -t test/motorists ./motorists-service
+
+      - name: Build parking-sessions-service
+        run: docker build -t test/parking-sessions ./parking-sessions-service
+
+      - name: Build notify-service
+        run: docker build -t test/notify ./notify-service
+
+      - name: Validate docker-compose.yml
+        run: docker compose config
