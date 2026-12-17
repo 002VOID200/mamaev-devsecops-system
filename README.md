@@ -48,3 +48,9 @@ docs/security-checklist.md
 - Паспорт проекта: portfolio/Pasport_proekta_Mamaev.pdf
 - Презентация: portfolio/Prezentatsiya_Mamaev.pdf
 - Отчёт со скриншотами: portfolio/Otchet_Mamaev.pdf
+
+## Портфолио
+
+- Паспорт проекта: [portfolio/Pasport_proekta_Mamaev.pdf](portfolio/Pasport_proekta_Mamaev.pdf)
+- Презентация: [portfolio/Prezentatsiya_Mamaev.pdf](portfolio/Prezentatsiya_Mamaev.pdf)
+- Отчёт со скриншотами: [portfolio/Otchet_Mamaev.pdf](portfolio/Otchet_Mamaev.pdf)
