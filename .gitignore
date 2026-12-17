@@ -1,3 +1,8 @@
 .env
 *.log
 target/
+
+# временные скрипты портфолио
+portfolio/*.py
+portfolio/.venv/
+portfolio/screenshots/
