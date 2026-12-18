@@ -1,3 +1,4 @@
+cat > README.md << 'EOF'
 # Платная парковка: система из трёх сервисов за API Gateway
 
 Итоговая работа по дисциплине «Введение в DevSecOps».
@@ -45,12 +46,7 @@ docs/security-checklist.md
 
 ## Портфолио
 
-- Паспорт проекта: portfolio/Pasport_proekta_Mamaev.pdf
-- Презентация: portfolio/Prezentatsiya_Mamaev.pdf
-- Отчёт со скриншотами: portfolio/Otchet_Mamaev.pdf
-
-## Портфолио
-
 - Паспорт проекта: [portfolio/Pasport_proekta_Mamaev.pdf](portfolio/Pasport_proekta_Mamaev.pdf)
 - Презентация: [portfolio/Prezentatsiya_Mamaev.pdf](portfolio/Prezentatsiya_Mamaev.pdf)
 - Отчёт со скриншотами: [portfolio/Otchet_Mamaev.pdf](portfolio/Otchet_Mamaev.pdf)
+EOF
