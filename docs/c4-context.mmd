@@ -1,0 +1,7 @@
+C4Context
+    title System Context — Платная парковка
+    Person(motorist, "Автовладелец", "Оставляет заявки на стоянку")
+    System(parking, "Система «Платная парковка»", "Учёт стоянок и оплаты")
+    System_Ext(payment, "Платёжный сервис (имитация)", "Уведомления об оплате")
+    Rel(motorist, parking, "Оставляет заявку через API")
+    Rel(parking, payment, "Отправляет уведомления")
